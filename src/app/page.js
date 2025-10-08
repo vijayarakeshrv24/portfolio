@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import emailjs from "emailjs-com";
+import { Toaster, toast } from "react-hot-toast";
+
 import {
   Circle,
   Code,
@@ -34,8 +36,7 @@ export default function Home() {
       title: "Weather Analytics Dashboard",
       description:
         "Enterprise-grade weather analytics platform featuring real-time data visualization, predictive forecasting, and multi-city comparison tools with responsive design.",
-      image:
-        "/weather.jpeg",
+      image: "/weather.jpeg",
       technologies: [
         "React.js",
         "TypeScript",
@@ -48,55 +49,59 @@ export default function Home() {
       category: "Frontend Development",
     },
     {
+      title: "Feedback Prioritizer",
+      description:
+        "Developed an AI-powered platform that analyzes, prioritizes, and delivers actionable customer feedback to improve team decision-making.",
+      image: "/feedback analyzer.png",
+      technologies: [
+        "React.js",
+        "Tailwind CSS",
+        "Express.js",
+        "Supabase",
+        "Groq AI",
+      ],
+      liveUrl: "https://ai-feedback-analyzer-ten.vercel.app/",
+      githubUrl: "https://github.com/vijayarakeshrv24/AI-feedback-analyzer",
+      category: "Full Stack Development",
+    },
+    {
       title: "Chatbot",
       description:
-        "Built an AI-powered chatbot using Google Gemini API with memory, real-time streaming responses, and a modern React/Next.js interface",
-      image:
-        "/chatbot.png",
+        "Built an AI-powered chatbot using Google Gemini API with memory, real-time streaming responses, and a modern Next.js interface",
+      image: "/chatbot.png",
       technologies: ["Next.js", "Vercel AI SDK", "Gemini"],
       liveUrl: "https://chatbot-red-mu-89.vercel.app/",
       githubUrl: "https://github.com/vijayarakeshrv24/chatbot",
       category: "Full Stack Development",
     },
-    {
-      title: "Task Management System",
-      description:
-        "Collaborative project management tool with real-time updates, team collaboration features, and comprehensive reporting capabilities.",
-      image:
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
-      technologies: ["React.js", "Express.js", "PostgreSQL", "Socket.io"],
-      liveUrl: "#",
-      githubUrl: "#",
-      category: "Web Application",
-    },
   ];
 
-  const experience = [
-    {
-      title: "Full Stack Developer",
-      company: "Tech Solutions Inc.",
-      period: "2023 - Present",
-      description:
-        "Developed and maintained scalable web applications using modern technologies. Led frontend development initiatives and collaborated with cross-functional teams.",
-      achievements: [
-        "Improved application performance by 40%",
-        "Led a team of 3 junior developers",
-        "Implemented CI/CD pipelines",
-      ],
-    },
-    {
-      title: "Frontend Developer",
-      company: "Digital Agency",
-      period: "2022 - 2023",
-      description:
-        "Specialized in creating responsive, user-friendly interfaces and optimizing web performance across multiple client projects.",
-      achievements: [
-        "Delivered 15+ client projects",
-        "Reduced load times by 60%",
-        "Mentored junior developers",
-      ],
-    },
-  ];
+  // const experience = [
+  //   {
+  //     title: "Full Stack Developer",
+  //     company: "Tech Solutions Inc.",
+  //     period: "2023 - Present",
+  //     description:
+  //       "Developed and maintained scalable web applications using modern technologies. Led frontend development initiatives and collaborated with cross-functional teams.",
+  //     achievements: [
+  //       "Improved application performance by 40%",
+  //       "Led a team of 3 junior developers",
+  //       "Implemented CI/CD pipelines",
+  //     ],
+  //   },
+  //   {
+  //     title: "Frontend Developer",
+  //     company: "Digital Agency",
+  //     period: "2022 - 2023",
+  //     description:
+  //       "Specialized in creating responsive, user-friendly interfaces and optimizing web performance across multiple client projects.",
+  //     achievements: [
+  //       "Delivered 15+ client projects",
+  //       "Reduced load times by 60%",
+  //       "Mentored junior developers",
+  //     ],
+  //   },
+  // ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -119,26 +124,23 @@ export default function Home() {
   }, []);
 
   const handleSubmit = (e) => {
-  e.preventDefault();
-  emailjs
-    .send(
-      "service_4kedviq",   // from EmailJS dashboard
-      "template_it90j7b",  // from EmailJS dashboard
-      formData,
-      "0uSVC4BE--_wze0Zx"       // public key from EmailJS
-    )
-    .then(() => {
-      setSubmitted(true);
-
-      setTimeout(() => {
-        setSubmitted(false);
+    e.preventDefault();
+    emailjs
+      .send(
+        "service_4kedviq",
+        "template_it90j7b",
+        formData,
+        "0uSVC4BE--_wze0Zx"
+      )
+      .then(() => {
+        toast.success("Message sent successfully!"); // Simple toast
         setFormData({ name: "", email: "", subject: "", message: "" });
-      }, 3000);
-    })
-    .catch((err) => {
-      console.error("EmailJS Error:", err);
-    });
-};
+      })
+      .catch((err) => {
+        console.error("EmailJS Error:", err);
+        toast.error("Failed to send message.");
+      });
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -146,17 +148,17 @@ export default function Home() {
       [e.target.name]: e.target.value,
     });
   };
-  const handledownload=()=>{
-  const link = document.createElement('a');
-  link.href='/resume.pdf';
-  link.download='vijayarakesh-resume.pdf';
-  link.click();
-  }
+  const handledownload = () => {
+    const link = document.createElement("a");
+    link.href = "/vijayarakesh-resume.pdf";
+    link.download = "vijayarakesh-resume.pdf";
+    link.click();
+  };
 
   return (
     <div className="bg-white">
       <Navbar />
-
+      <Toaster position="top-right" />
       {/* Hero Section */}
       <section
         id="home"
@@ -179,7 +181,10 @@ export default function Home() {
                 create scalable, user-focused applications
               </p>
               <div className="flex gap-4 pt-4">
-                <button onClick={handledownload} className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-200">
+                <button
+                  onClick={handledownload}
+                  className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-200"
+                >
                   Download Resume
                 </button>
                 <button
@@ -308,11 +313,11 @@ export default function Home() {
                       },
                       {
                         category: "Database",
-                        skills: ["MongoDB", "PostgreSQL", "MySQL"],
+                        skills: ["MongoDB", "MySQL", "Supabase"],
                       },
                       {
                         category: "Tools",
-                        skills: ["Git", "Vercel"],
+                        skills: ["Github", "Vercel"],
                       },
                     ].map((group) => (
                       <div
@@ -606,8 +611,6 @@ export default function Home() {
                   Send a Message
                 </h3>
 
-                
-
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -639,7 +642,7 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Subject *
