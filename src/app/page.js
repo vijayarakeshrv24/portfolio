@@ -65,13 +65,19 @@ export default function Home() {
       category: "Full Stack Development",
     },
     {
-      title: "Chatbot",
+      title: "Expert Evaluator",
       description:
-        "Built an AI-powered chatbot using Google Gemini API with memory, real-time streaming responses, and a modern Next.js interface",
-      image: "/chatbot.png",
-      technologies: ["Next.js", "Vercel AI SDK", "Gemini"],
-      liveUrl: "https://chatbot-red-mu-89.vercel.app/",
-      githubUrl: "https://github.com/vijayarakeshrv24/chatbot",
+        "An AI-powered platform that evaluates hackathon projects by analyzing code, verifying user authenticity, and generating detailed assessment insights.",
+      image: "/expert evaluator.png",
+      technologies: [
+        "React.js",
+        "Tailwind CSS",
+        "Express.js",
+        "Supabase",
+        "Gemini AI "
+      ],
+      liveUrl: "https://ai-expert-evaluator.vercel.app/",
+      githubUrl: "https://github.com/vijayarakeshrv24/ai-expert-evaluator",
       category: "Full Stack Development",
     },
   ];

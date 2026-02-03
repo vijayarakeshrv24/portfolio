@@ -65,6 +65,7 @@ export default function Navbar() {
           : 'bg-white/90 backdrop-blur-sm'
       }`}
     >
+
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
         {/* Logo */}
         <div className="group cursor-pointer">
