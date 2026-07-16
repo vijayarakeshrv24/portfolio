@@ -1,39 +1,84 @@
 @import "tailwindcss";
+
 @keyframes spin-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes spin-reverse {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(360deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes bounce-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
 }
+
 @keyframes fade-in {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
+
 .animate-fade-in {
   animation: fade-in 1s ease forwards;
 }
 
-.animate-spin-slow { animation: spin-slow 12s linear infinite; }
-.animate-spin-reverse { animation: spin-reverse 15s linear infinite; }
-.animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-600 { animation-delay: 0.6s; }
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 15s linear infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-600 {
+  animation-delay: 0.6s;
+}
+
 @keyframes gradient-move {
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -42,4 +87,168 @@
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient-move 5s ease infinite;
+}
+
+/* Hero entrance animations */
+@keyframes hero-name-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-card-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+
+  80% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes floating {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes swinging {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(1deg);
+  }
+
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+.anim-hero-name {
+  opacity: 0;
+  animation: hero-name-slide 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+}
+
+.anim-hero-card {
+  opacity: 0;
+  animation:
+    hero-card-drop 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards;
+}
+
+.anim-card-idle {
+  animation:
+    floating 4s ease-in-out infinite,
+    swinging 6s ease-in-out infinite;
+}
+
+.anim-hero-hello {
+  opacity: 0;
+  animation: hero-fade-in 0.8s ease-out 1.5s forwards;
+}
+
+.anim-hero-tagline {
+  opacity: 0;
+  animation: hero-fade-in 0.8s ease-out 1.7s forwards;
+}
+
+.anim-hero-bottom {
+  opacity: 0;
+  animation: hero-fade-in 0.8s ease-out 1.9s forwards;
+}
+
+@keyframes hero-word-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  5%, 28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  33.33%, 100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.anim-hero-word-stagger {
+  opacity: 0;
+  display: inline-block;
+  animation: hero-word-slide 12s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.anim-hero-sentence {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(20px);
+  animation: blurReveal 9s ease infinite;
+}
+
+@keyframes blurReveal {
+  0% { opacity: 0; filter: blur(6px); transform: translateY(20px); }
+  10% { opacity: 1; filter: blur(0px); transform: translateY(0px); }
+  30% { opacity: 1; filter: blur(0px); transform: translateY(0px); }
+  40% { opacity: 0; filter: blur(6px); transform: translateY(-20px); }
+  100% { opacity: 0; filter: blur(6px); transform: translateY(20px); }
+}
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scrollLeft 25s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scrollRight 25s linear infinite;
 }
