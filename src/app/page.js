@@ -91,22 +91,43 @@ export default function Home() {
   const skills = skillsData[activeTab];
   const projects = [
     {
-      title: "Weather Analytics Dashboard",
+      title: "Expert Evaluator",
       description:
-        "Enterprise-grade weather analytics platform featuring real-time data visualization, predictive forecasting, and multi-city comparison tools with responsive design.",
-      image: "/weather.jpeg",
+        "An AI-powered platform that evaluates hackathon projects by analyzing code, verifying user authenticity, and generating detailed assessment insights.",
+      image: "/expert evaluator.png",
       technologies: [
         "React.js",
-        "TypeScript",
-        "Weather API",
-        "Chart.js",
         "Tailwind CSS",
+        "Express.js",
+        "Supabase",
+        "Gemini AI "
       ],
-      liveUrl: "https://weather-dashboard-lovat-alpha.vercel.app/",
-      githubUrl: "https://github.com/vijayarakeshrv24/weather-dashboard",
-      category: "Frontend Development",
+      liveUrl: "https://ai-expert-evaluator.vercel.app/",
+      githubUrl: "https://github.com/vijayarakeshrv24/ai-expert-evaluator",
+      category: "Full Stack Development",
     },
     {
+  title: "DocuDetect AI",
+  description:
+    "An advanced AI-powered document intelligence platform featuring multi-document RAG, hybrid retrieval, cross-encoder reranking, citation validation, and automated grounding verification. Improved retrieval recall from 55.56% to 77.78% on a development benchmark.",
+  image: "/document-selection.png.png",
+  technologies: [
+    "React.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Python",
+    "FastAPI",
+    "ChromaDB",
+    "Groq API",
+    "PyTorch",
+    "Sentence Transformers",
+    "RAG"
+  ],
+  liveUrl: "https://drive.google.com/file/d/17yaBjQCEAsrDZ5K3jxdo4lpx1UlxCkWj/view?usp=sharing",
+  githubUrl: "https://github.com/vijayarakeshrv24/docudetect-ai",
+  category: "AI & Full Stack Development",
+},
+{
       title: "Feedback Prioritizer",
       description:
         "Developed an AI-powered platform that analyzes, prioritizes, and delivers actionable customer feedback to improve team decision-making.",
@@ -123,20 +144,20 @@ export default function Home() {
       category: "Full Stack Development",
     },
     {
-      title: "Expert Evaluator",
+      title: "Weather Analytics Dashboard",
       description:
-        "An AI-powered platform that evaluates hackathon projects by analyzing code, verifying user authenticity, and generating detailed assessment insights.",
-      image: "/expert evaluator.png",
+        "Enterprise-grade weather analytics platform featuring real-time data visualization, predictive forecasting, and multi-city comparison tools with responsive design.",
+      image: "/weather.jpeg",
       technologies: [
         "React.js",
+        "TypeScript",
+        "Weather API",
+        "Chart.js",
         "Tailwind CSS",
-        "Express.js",
-        "Supabase",
-        "Gemini AI "
       ],
-      liveUrl: "https://ai-expert-evaluator.vercel.app/",
-      githubUrl: "https://github.com/vijayarakeshrv24/ai-expert-evaluator",
-      category: "Full Stack Development",
+      liveUrl: "https://weather-dashboard-lovat-alpha.vercel.app/",
+      githubUrl: "https://github.com/vijayarakeshrv24/weather-dashboard",
+      category: "Frontend Development",
     },
   ];
 
